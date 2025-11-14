@@ -10,7 +10,7 @@ data/
 data_generation/
   generate_all.py      # master script that creates five datasets
 scripts/
-  ingest_sqlite.py     # loads CSVs into sqlite database
+  ingest_sqlite.py     # loads CSVs into sqlite database and runs join query
 sql/
   join_query.sql       # sample join across key indicators
 README.md
@@ -36,10 +36,13 @@ Execute the pipeline from the repo root:
 ```bash
 python data_generation/generate_all.py
 python scripts/ingest_sqlite.py
-sqlite3 econ_data.db < sql/join_query.sql
 ```
 
-The first command emits five CSV files under `data/`. The second command builds `econ_data.db` with one table per dataset. The SQL command reuses SQLite's CLI to run the prepared join query.
+The first command emits five CSV files under `data/`. The second command builds `econ_data.db` with one table per dataset and automatically executes the join query, displaying results for 2010-2020.
+
+**Optional:** To run the SQL query manually (e.g., for custom analysis), use:
+- **PowerShell:** `Get-Content sql/join_query.sql | sqlite3 econ_data.db`
+- **Bash/Git Bash:** `sqlite3 econ_data.db < sql/join_query.sql`
 
 ## SQLite query preview
 

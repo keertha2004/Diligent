@@ -35,7 +35,27 @@ def ingest() -> None:
             conn.commit()
             print(f"Loaded {csv_name} into table {table}")
 
+        _print_join_results(conn)
+
     print(f"SQLite database ready at {DB_PATH}")
+
+
+def _print_join_results(conn: sqlite3.Connection) -> None:
+    query = """
+    SELECT
+        gdp.year,
+        gdp.gdp_value,
+        inflation.inflation_rate,
+        employment.employment_rate
+    FROM gdp
+    INNER JOIN inflation ON gdp.year = inflation.year
+    INNER JOIN employment ON gdp.year = employment.year
+    WHERE gdp.year BETWEEN 2010 AND 2020
+    ORDER BY gdp.year ASC;
+    """
+    result_df = pd.read_sql_query(query, conn)
+    print("\nEconomic snapshot (2010-2020):")
+    print(result_df.to_string(index=False))
 
 
 if __name__ == "__main__":
